@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340" role="img" aria-labelledby="title desc">
+  <title id="title">The parts of the control plane</title>
+  <desc id="desc">The control plane node holds four components. kubectl and the kubelets talk only to the API server on port 6443. The API server is the only component that reads and writes etcd, on port 2379. The scheduler and the controller manager watch the API server and write their decisions back to it.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<rect class="frame" x="200" y="20" width="560" height="300" rx="10"/>
+  <text class="label" x="215" y="42">CONTROL PLANE NODE</text>
+  <rect class="ask" x="20" y="140" width="130" height="56" rx="8"/>
+  <text class="strong" x="85" y="173" text-anchor="middle">kubectl</text>
+  <path class="line" d="M150 168 L 318 168" marker-end="url(#arrow)"/>
+  <text class="code" x="262" y="160" text-anchor="middle">HTTPS :6443</text>
+  <rect class="box" x="320" y="135" width="170" height="66" rx="8"/>
+  <text class="strong" x="405" y="163" text-anchor="middle">kube-apiserver</text>
+  <text x="405" y="186" text-anchor="middle">checks and stores</text>
+  <path class="line" d="M490 168 L 588 168" marker-end="url(#arrow)"/>
+  <text class="code" x="540" y="160" text-anchor="middle">:2379</text>
+  <rect class="ok" x="590" y="135" width="150" height="66" rx="8"/>
+  <text class="strong" x="665" y="163" text-anchor="middle">etcd</text>
+  <text x="665" y="186" text-anchor="middle">the cluster data</text>
+  <rect class="box" x="230" y="60" width="200" height="50" rx="8"/>
+  <text class="strong" x="330" y="90" text-anchor="middle">kube-scheduler</text>
+  <rect class="box" x="230" y="240" width="250" height="50" rx="8"/>
+  <text class="strong" x="355" y="270" text-anchor="middle">kube-controller-manager</text>
+  <path class="dashed" d="M350 110 L 380 133" marker-end="url(#arrow)"/>
+  <path class="dashed" d="M380 238 L 400 203" marker-end="url(#arrow)"/>
+  <text class="label" x="520" y="85">watch and write back</text>
+  <text class="label" x="520" y="105">only through the API server</text>
+  <text class="label" x="520" y="265">nothing but the API server</text>
+  <text class="label" x="520" y="285">talks to etcd</text>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "lab": "ats-165-lab-010-03-01",
+  "runtime": "qemu",
+  "namespace": "first-165-010-03-01",
+  "resources": [],
+  "behavior": []
+}

@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 20. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats165-010-02
+course_id: ATS165
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Kubernetes Architecture
+placement:
+  position: after
+  reading: sections/section-010/module-20/course-100-summary.md
+questions:
+- id: ats165-010-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the Kubernetes parts on every node.
+  source_readings:
+  - sections/section-010/module-20/course-010-what-runs-on-a-node.md
+  prompt: How does the kubelet run on a node?
+  options:
+  - id: a
+    text: As a pod in `kube-system`.
+    explanation: The kubelet runs before any pod can run.
+  - id: b
+    text: As a DaemonSet.
+    explanation: kube-proxy is a DaemonSet; the kubelet is not.
+  - id: c
+    text: As a systemd service of the operating system.
+    explanation: Correct. Check it with `systemctl status kubelet` on the node.
+  - id: d
+    text: Inside etcd.
+    explanation: etcd is a database, not a host for programs.
+  correct_option: c
+  explanation: The kubelet is a normal service; the rest of Kubernetes starts through it.
+- id: ats165-010-02-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the Container Runtime Interface.
+  source_readings:
+  - sections/section-010/module-20/course-010-what-runs-on-a-node.md
+  prompt: Which statement about container runtimes is true?
+  options:
+  - id: a
+    text: The kubelet runs containers itself.
+    explanation: It calls a runtime.
+  - id: b
+    text: Only Docker Engine can run Kubernetes pods.
+    explanation: Docker Engine does not speak CRI; containerd and CRI-O do.
+  - id: c
+    text: Images built with Docker do not run on containerd.
+    explanation: Images follow the OCI standard and run on every CRI runtime.
+  - id: d
+    text: The kubelet calls any runtime that speaks the CRI, such as containerd or CRI-O.
+    explanation: Correct.
+  correct_option: d
+  explanation: CRI decouples the kubelet from the runtime.
+- id: ats165-010-02-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what kube-proxy does.
+  source_readings:
+  - sections/section-010/module-20/course-010-what-runs-on-a-node.md
+  prompt: What is the job of kube-proxy?
+  options:
+  - id: a
+    text: It writes network rules on its node so traffic to a Service reaches a pod.
+    explanation: Correct.
+  - id: b
+    text: It gives every pod an IP address.
+    explanation: That is the network plugin, kindnet in kind.
+  - id: c
+    text: It forwards `kubectl` requests to the API server.
+    explanation: kubectl talks to the API server directly.
+  - id: d
+    text: It starts the containers of a pod.
+    explanation: The kubelet and the runtime do that.
+  correct_option: a
+  explanation: kube-proxy makes Services work; a CNI plugin gives pods their addresses.
+- id: ats165-010-02-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read node conditions and resources.
+  source_readings:
+  - sections/section-010/module-20/course-020-node-status-and-heartbeats.md
+  prompt: Which field does the scheduler compare with the resource requests of a new pod?
+  options:
+  - id: a
+    text: '`Capacity` alone.'
+    explanation: Capacity includes what is reserved for the system.
+  - id: b
+    text: '`Allocatable`, minus the requests of pods already on the node.'
+    explanation: Correct.
+  - id: c
+    text: The `Ready` condition.
+    explanation: Ready says whether the node is healthy, not how big it is.
+  - id: d
+    text: The node lease.
+    explanation: The lease is a heartbeat.
+  correct_option: b
+  explanation: Allocatable is what pods may use; the scheduler subtracts existing requests.
+- id: ats165-010-02-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain node heartbeats.
+  source_readings:
+  - sections/section-010/module-20/course-020-node-status-and-heartbeats.md
+  prompt: Where does the kubelet send its regular heartbeat?
+  options:
+  - id: a
+    text: To a Lease named after the node in `kube-node-lease`.
+    explanation: Correct.
+  - id: b
+    text: To a ConfigMap in `kube-system`.
+    explanation: Heartbeats are Leases.
+  - id: c
+    text: Directly to etcd.
+    explanation: The kubelet talks only to the API server.
+  - id: d
+    text: To kube-proxy.
+    explanation: kube-proxy does not track node health.
+  correct_option: a
+  explanation: A small Lease update per node keeps heartbeats cheap.
+- id: ats165-010-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Steer a pod with a nodeSelector.
+  source_readings:
+  - sections/section-010/module-20/course-030-labels-cordon-and-drain.md
+  prompt: 'A pod has `nodeSelector: {tier: edge}` and no node has that label. What happens?'
+  options:
+  - id: a
+    text: It runs on a random node.
+    explanation: The selector filters out every node.
+  - id: b
+    text: It is rejected by the API server.
+    explanation: The API server stores it.
+  - id: c
+    text: It stays `Pending` with a `FailedScheduling` event until a node gets the label.
+    explanation: Correct.
+  - id: d
+    text: It runs on the control plane node.
+    explanation: The control plane is filtered out too, and has a taint.
+  correct_option: c
+  explanation: Label a node with `kubectl label node`; the scheduler retries the pod.
+- id: ats165-010-02-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Cordon and uncordon a node.
+  source_readings:
+  - sections/section-010/module-20/course-030-labels-cordon-and-drain.md
+  prompt: You run `kubectl cordon` on a worker with two running pods. What happens to them?
+  options:
+  - id: a
+    text: They are evicted at once.
+    explanation: That is drain.
+  - id: b
+    text: They restart.
+    explanation: Cordon does not touch running pods.
+  - id: c
+    text: They move to the control plane.
+    explanation: Nothing moves.
+  - id: d
+    text: They keep running; only new pods are not scheduled there.
+    explanation: Correct.
+  correct_option: d
+  explanation: Cordon marks the node unschedulable; drain also evicts the pods.

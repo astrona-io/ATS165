@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 250" width="780" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">What cordon changes and what it keeps</title>
+  <desc id="desc">Before cordon, the scheduler can place new pods on the worker. After kubectl cordon the node is marked SchedulingDisabled: the pods already running there keep running, and new pods stay Pending until an uncordon.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .box, .ask, .ok, .drop { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .good { fill: #2f855a; }
+    .bad { fill: #c53030; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+<text class="label" x="30" y="30">BEFORE</text>
+  <rect class="box" x="30" y="45" width="320" height="150" rx="10"/>
+  <text class="strong" x="190" y="72" text-anchor="middle">worker: Ready</text>
+  <rect class="ok" x="55" y="95" width="120" height="44" rx="8"/><text x="115" y="122" text-anchor="middle">scout</text>
+  <rect class="ok" x="205" y="95" width="120" height="44" rx="8"/><text x="265" y="122" text-anchor="middle">new pod</text>
+  <text class="good" x="190" y="175" text-anchor="middle">new pods can land here</text>
+  <path class="line" d="M360 120 L 420 120" marker-end="url(#arrow)"/>
+  <text class="code" x="390" y="108" text-anchor="middle">cordon</text>
+  <text class="label" x="430" y="30">AFTER</text>
+  <rect class="box" x="430" y="45" width="320" height="150" rx="10"/>
+  <text class="strong" x="590" y="72" text-anchor="middle">Ready,SchedulingDisabled</text>
+  <rect class="ok" x="455" y="95" width="120" height="44" rx="8"/><text x="515" y="122" text-anchor="middle">scout</text>
+  <rect class="drop" x="605" y="95" width="120" height="44" rx="8"/><text x="665" y="122" text-anchor="middle">Pending</text>
+  <text class="bad" x="590" y="175" text-anchor="middle">running pods stay, new pods wait</text>
+  <text class="label" x="30" y="230">kubectl uncordon removes the mark; Pending pods are scheduled again.</text>
+</svg>

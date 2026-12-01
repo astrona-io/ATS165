@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: waiting
+  namespace: bridge-165-010-01-01
+  labels:
+    app: waiting
+spec:
+  containers:
+  - name: nginx
+    image: docker.io/library/nginx:1.30.8-alpine
