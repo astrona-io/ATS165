@@ -1,0 +1,344 @@
+# Final domain quiz. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats165-final
+course_id: ATS165
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: domain
+  id: final
+  title: Final Domain Quiz
+questions:
+- id: ats165-final-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the control plane components and their jobs.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-api-server-and-etcd.md
+  prompt: Which component is the only one that talks to etcd?
+  options:
+  - id: a
+    text: kube-scheduler
+    explanation: It goes through the API server.
+  - id: b
+    text: kube-controller-manager
+    explanation: It goes through the API server.
+  - id: c
+    text: kube-apiserver
+    explanation: Correct.
+  - id: d
+    text: kubelet
+    explanation: It goes through the API server.
+  correct_option: c
+  explanation: Only the API server reads and writes etcd.
+- id: ats165-final-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what the controller manager does.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-scheduler-and-the-controller-manager.md
+  prompt: A Deployment wants three pods and one is deleted. Which component notices and creates a replacement pod object?
+  options:
+  - id: a
+    text: The scheduler.
+    explanation: It only places pods that exist.
+  - id: b
+    text: The kubelet.
+    explanation: It runs pods; it does not create pod objects for a ReplicaSet.
+  - id: c
+    text: etcd.
+    explanation: etcd stores data; it does not act.
+  - id: d
+    text: The ReplicaSet controller in kube-controller-manager.
+    explanation: Correct.
+  correct_option: d
+  explanation: Controllers in the controller manager keep the desired state.
+- id: ats165-final-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how the control plane starts as static pods.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-scheduler-and-the-controller-manager.md
+  prompt: Where does the kubelet of a kind control plane node find the control plane pods it starts?
+  options:
+  - id: a
+    text: In `/etc/kubernetes/manifests`.
+    explanation: Correct. They are static pods.
+  - id: b
+    text: In a Deployment in `kube-system`.
+    explanation: The control plane runs before any controller.
+  - id: c
+    text: In etcd, through a DaemonSet.
+    explanation: DaemonSets need a running controller manager.
+  - id: d
+    text: In `/usr/local/bin`.
+    explanation: That folder holds programs, not manifests.
+  correct_option: a
+  explanation: Static pods let the control plane start itself.
+- id: ats165-final-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Follow a request from kubectl to a running container.
+  source_readings:
+  - sections/section-010/module-10/course-030-how-a-request-flows.md
+  prompt: '`kubectl run` prints `pod/x created`. What does that tell you?'
+  options:
+  - id: a
+    text: The container runs.
+    explanation: Not yet.
+  - id: b
+    text: The API server stored the pod.
+    explanation: Correct. Scheduling and starting come later.
+  - id: c
+    text: The image was pulled.
+    explanation: Not yet.
+  - id: d
+    text: A node was chosen.
+    explanation: Not yet.
+  correct_option: b
+  explanation: '"created" means stored, nothing more.'
+- id: ats165-final-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Diagnose a Pending pod.
+  source_readings:
+  - sections/section-010/module-10/course-030-how-a-request-flows.md
+  - sections/section-010/module-20/course-030-labels-cordon-and-drain.md
+  prompt: 'A `Pending` pod has the event `0/2 nodes are available: 1 node(s) didn''t match Pod''s node affinity/selector, 1 node(s) had untolerated taint(s)`. What fixes it?'
+  options:
+  - id: a
+    text: Restart the scheduler.
+    explanation: The scheduler works; it explains why no node fits.
+  - id: b
+    text: Pull the image on every node.
+    explanation: Scheduling does not depend on the image.
+  - id: c
+    text: Add the label the pod selects to the worker node.
+    explanation: Correct.
+  - id: d
+    text: Remove the namespace.
+    explanation: That deletes the pod.
+  correct_option: c
+  explanation: The event names the filters that rejected each node.
+- id: ats165-final-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the Kubernetes parts on every node.
+  source_readings:
+  - sections/section-010/module-20/course-010-what-runs-on-a-node.md
+  prompt: Which three Kubernetes parts run on every node?
+  options:
+  - id: a
+    text: API server, etcd and scheduler.
+    explanation: Those make up the control plane.
+  - id: b
+    text: kubelet, container runtime and kube-proxy.
+    explanation: Correct.
+  - id: c
+    text: kubectl, kind and Docker.
+    explanation: Those are tools on your machine.
+  - id: d
+    text: CoreDNS, kindnet and etcd.
+    explanation: Not on every node, and not the core parts.
+  correct_option: b
+  explanation: kubelet, runtime and kube-proxy are on every node.
+- id: ats165-final-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the Container Runtime Interface.
+  source_readings:
+  - sections/section-010/module-20/course-010-what-runs-on-a-node.md
+  prompt: A worker reports `containerd://2.2.0`. What is the part before `://`?
+  options:
+  - id: a
+    text: The kubelet version.
+    explanation: That is `kubeletVersion`.
+  - id: b
+    text: The CNI plugin.
+    explanation: The CNI plugin is not in this field.
+  - id: c
+    text: The node's operating system.
+    explanation: That is `osImage`.
+  - id: d
+    text: The name of the container runtime.
+    explanation: Correct.
+  correct_option: d
+  explanation: '`containerRuntimeVersion` is `<runtime>://<version>`.'
+- id: ats165-final-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a DaemonSet guarantees.
+  source_readings:
+  - sections/section-010/module-20/course-010-what-runs-on-a-node.md
+  prompt: Why does every node have exactly one kube-proxy pod?
+  options:
+  - id: a
+    text: A DaemonSet runs one copy on every node.
+    explanation: Correct.
+  - id: b
+    text: The scheduler spreads pods evenly.
+    explanation: A Deployment gives no such guarantee.
+  - id: c
+    text: kube-proxy is a static pod.
+    explanation: It is a DaemonSet pod.
+  - id: d
+    text: The kubelet starts it from a file.
+    explanation: That is how static pods work.
+  correct_option: a
+  explanation: DaemonSets place one pod per node, including new nodes.
+- id: ats165-final-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what happens when a node goes quiet.
+  source_readings:
+  - sections/section-010/module-20/course-020-node-status-and-heartbeats.md
+  prompt: A node stops renewing its lease. What does the control plane do first?
+  options:
+  - id: a
+    text: Deletes the node object.
+    explanation: The node may come back.
+  - id: b
+    text: Restarts the kubelet.
+    explanation: The control plane cannot reach it.
+  - id: c
+    text: Marks the node `NotReady` and taints it so no new pods go there.
+    explanation: Correct. Evictions follow after a delay.
+  - id: d
+    text: Moves all pods at once.
+    explanation: Kubernetes waits, by default five minutes.
+  correct_option: c
+  explanation: The node lifecycle controller watches the leases.
+- id: ats165-final-q10
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Cordon and drain a node.
+  source_readings:
+  - sections/section-010/module-20/course-030-labels-cordon-and-drain.md
+  prompt: What does `kubectl drain` add to `kubectl cordon`?
+  options:
+  - id: a
+    text: It deletes the node.
+    explanation: The node stays.
+  - id: b
+    text: It removes the node's labels.
+    explanation: Labels stay.
+  - id: c
+    text: It upgrades the kubelet.
+    explanation: Drain does not upgrade anything.
+  - id: d
+    text: It evicts the running pods after cordoning.
+    explanation: Correct.
+  correct_option: d
+  explanation: Cordon stops new pods; drain also empties the node.
+- id: ats165-final-q11
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how kind runs Kubernetes.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-kind-is.md
+  prompt: Inside a kind node container, which program starts the kubelet?
+  options:
+  - id: a
+    text: systemd
+    explanation: Correct. The node container behaves like a server.
+  - id: b
+    text: Docker Engine on the host.
+    explanation: Docker starts the container, not the kubelet.
+  - id: c
+    text: kubectl
+    explanation: kubectl is a client.
+  - id: d
+    text: The API server.
+    explanation: The API server never starts processes.
+  correct_option: a
+  explanation: A kind node runs systemd, a kubelet and containerd.
+- id: ats165-final-q12
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Verify a downloaded binary.
+  source_readings:
+  - sections/section-010/module-30/course-020-download-and-verify-kind.md
+  prompt: Why also compare the checksum with a published value you trust, and not only run `sha256sum -c`?
+  options:
+  - id: a
+    text: '`sha256sum -c` is slow.'
+    explanation: Speed is not the point.
+  - id: b
+    text: The `.sha256sum` file comes from the same place as the binary and could be changed with it.
+    explanation: Correct.
+  - id: c
+    text: '`sha256sum -c` checks only the file name.'
+    explanation: It checks the content.
+  - id: d
+    text: kind needs it to start.
+    explanation: kind does not read checksums.
+  correct_option: b
+  explanation: Two sources make a changed release visible.
+- id: ats165-final-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Install a binary.
+  source_readings:
+  - sections/section-010/module-30/course-020-download-and-verify-kind.md
+  prompt: What does `sudo install -m 0755 kind-linux-amd64 /usr/local/bin/kind` do?
+  options:
+  - id: a
+    text: It installs a Debian package.
+    explanation: It copies a file.
+  - id: b
+    text: It runs kind once.
+    explanation: It does not run the file.
+  - id: c
+    text: It copies the file to `/usr/local/bin/kind` and makes it executable for everyone.
+    explanation: Correct.
+  - id: d
+    text: It verifies the checksum.
+    explanation: Do that before.
+  correct_option: c
+  explanation: '`install` copies and sets the mode in one step.'
+- id: ats165-final-q14
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create a multi-node kind cluster.
+  source_readings:
+  - sections/section-010/module-30/course-030-create-a-multi-node-cluster.md
+  prompt: You run `kind delete cluster` without `--name`. Which cluster does kind delete?
+  options:
+  - id: a
+    text: All clusters.
+    explanation: kind acts on one cluster.
+  - id: b
+    text: The newest cluster.
+    explanation: kind uses a fixed default.
+  - id: c
+    text: None; it asks for a name.
+    explanation: It does not ask.
+  - id: d
+    text: The cluster named `kind`.
+    explanation: Correct.
+  correct_option: d
+  explanation: Always pass `--name`.
+- id: ats165-final-q15
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Connect kubectl to a kind cluster.
+  source_readings:
+  - sections/section-010/module-30/course-030-create-a-multi-node-cluster.md
+  prompt: Right after `kind create cluster`, a node shows `NotReady` for a few seconds. Why?
+  options:
+  - id: a
+    text: Its network plugin has not started yet.
+    explanation: Correct. It turns Ready soon after.
+  - id: b
+    text: The node image is wrong.
+    explanation: A wrong image fails earlier.
+  - id: c
+    text: The worker was cordoned.
+    explanation: kind does not cordon nodes.
+  - id: d
+    text: kubectl uses the wrong context.
+    explanation: Then it would not list the nodes at all.
+  correct_option: a
+  explanation: A node is Ready once its network plugin runs.

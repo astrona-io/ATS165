@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats165-010-03
+course_id: ATS165
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Kubernetes Architecture
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats165-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how kind runs Kubernetes.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-kind-is.md
+  prompt: How does kind run the nodes of a cluster?
+  options:
+  - id: a
+    text: As virtual machines in QEMU.
+    explanation: kind uses containers, not VMs.
+  - id: b
+    text: As one container per node, started from a `kindest/node` image.
+    explanation: Correct.
+  - id: c
+    text: As processes directly on your machine.
+    explanation: Each node is a container.
+  - id: d
+    text: As pods in another cluster.
+    explanation: kind needs only a container engine.
+  correct_option: b
+  explanation: 'kind = Kubernetes IN Docker: every node is a container.'
+- id: ats165-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what sets the Kubernetes version of a kind cluster.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-kind-is.md
+  prompt: What decides the Kubernetes version of a kind cluster?
+  options:
+  - id: a
+    text: The version of Docker Engine.
+    explanation: Docker only runs the containers.
+  - id: b
+    text: The version of kubectl.
+    explanation: kubectl is a client.
+  - id: c
+    text: The tag of the node image, such as `kindest/node:v1.35.0`.
+    explanation: Correct.
+  - id: d
+    text: The Linux kernel.
+    explanation: The kernel is shared, but it does not choose the Kubernetes version.
+  correct_option: c
+  explanation: Pin the node image to pin the Kubernetes version.
+- id: ats165-010-03-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what kind is for.
+  source_readings:
+  - sections/section-010/module-30/course-010-what-kind-is.md
+  prompt: Which use is kind NOT meant for?
+  options:
+  - id: a
+    text: Production workloads with real traffic.
+    explanation: Correct. All nodes share one machine.
+  - id: b
+    text: Learning Kubernetes.
+    explanation: kind is made for that.
+  - id: c
+    text: Tests in a CI pipeline.
+    explanation: kind was built for testing Kubernetes itself.
+  - id: d
+    text: Trying a manifest before it goes to a shared cluster.
+    explanation: A good use of kind.
+  correct_option: a
+  explanation: kind is for learning, testing and development.
+- id: ats165-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Verify a downloaded binary.
+  source_readings:
+  - sections/section-010/module-30/course-020-download-and-verify-kind.md
+  prompt: '`sha256sum -c kind-linux-amd64.sha256sum` prints `kind-linux-amd64: FAILED`. What do you do?'
+  options:
+  - id: a
+    text: Install it anyway; the checksum file may be old.
+    explanation: Never install a file that failed.
+  - id: b
+    text: Delete the file and download it again.
+    explanation: Correct.
+  - id: c
+    text: Run `chmod +x` and try again.
+    explanation: The mode does not change the content.
+  - id: d
+    text: Rename the file to `kind`.
+    explanation: Renaming does not fix the content.
+  correct_option: b
+  explanation: A failed checksum means a broken or changed download.
+- id: ats165-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Choose the right binary for the machine.
+  source_readings:
+  - sections/section-010/module-30/course-020-download-and-verify-kind.md
+  prompt: Which command tells you whether to download the `amd64` or the `arm64` binary on Ubuntu?
+  options:
+  - id: a
+    text: '`kind version`'
+    explanation: kind is not installed yet.
+  - id: b
+    text: '`docker ps`'
+    explanation: It lists containers.
+  - id: c
+    text: '`lsb_release -a`'
+    explanation: It names the distribution, not the processor.
+  - id: d
+    text: '`dpkg --print-architecture`'
+    explanation: Correct.
+  correct_option: d
+  explanation: Match the binary to the processor, or it fails with `Exec format error`.
+- id: ats165-010-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Create a multi-node kind cluster.
+  source_readings:
+  - sections/section-010/module-30/course-030-create-a-multi-node-cluster.md
+  prompt: Which file creates a kind cluster with a control plane and one worker?
+  options:
+  - id: a
+    text: '`kind: Cluster` with `nodes: [{role: control-plane}, {role: worker}]`'
+    explanation: Correct.
+  - id: b
+    text: 'A Deployment with `replicas: 2`.'
+    explanation: That creates pods, not nodes.
+  - id: c
+    text: '`kind: Node` with `count: 2`'
+    explanation: kind has no such object.
+  - id: d
+    text: A Docker Compose file with two services.
+    explanation: kind reads its own configuration format.
+  correct_option: a
+  explanation: The `nodes` list sets one node per entry.
+- id: ats165-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Connect kubectl to a kind cluster.
+  source_readings:
+  - sections/section-010/module-30/course-030-create-a-multi-node-cluster.md
+  prompt: You run `kind create cluster --name first`. Which context does kubectl use afterwards?
+  options:
+  - id: a
+    text: '`first`'
+    explanation: kind adds a prefix.
+  - id: b
+    text: '`kind`'
+    explanation: That is kind's default cluster name.
+  - id: c
+    text: '`kind-first`'
+    explanation: Correct. kind writes it and makes it current.
+  - id: d
+    text: '`default`'
+    explanation: Contexts are named after the cluster.
+  correct_option: c
+  explanation: The context of a kind cluster is `kind-<name>`.

@@ -1,0 +1,199 @@
+# Course manifest for ATS165 - Kubernetes Fundamentals: Kubernetes Architecture (ATP031).
+#
+# One entry per section under `modules:`. A section lists, in order: its
+# introduction, then for each module its landing page (course-000.md), its
+# parts, and right after the part a lab tests, the lab's question.md, the
+# `type: lab` entry and the lab's solution.md. The module's summary and its
+# knowledge check come last. The final domain quiz closes the course.
+# Playgrounds are not listed: the playground marker on the landing page shows
+# them. The track has no certification exam, so there is no certification
+# block. Lab `resources` link only to official documentation (Kubernetes and
+# kind). The lab of module 30 runs in a QEMU VM (runtime: qemu).
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS165
+  title: 'Kubernetes Fundamentals: Kubernetes Architecture'
+  maturity: alpha
+  description: 'Beginner reading, labs and knowledge checks for Kubernetes Architecture, the second
+    domain of Kubernetes Fundamentals: what the control plane and the nodes do, and how to create
+    your first cluster with kind.'
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010
+  title: Kubernetes Architecture
+  description: What the control plane and the nodes do, and how to create your first cluster with
+    kind.
+  status: alpha
+  content:
+  - type: reading
+    title: Kubernetes Architecture
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: The Control Plane
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: The API Server And etcd
+    path: sections/section-010/module-10/course-010-the-api-server-and-etcd.md
+  - type: reading
+    title: The Scheduler And The Controller Manager
+    path: sections/section-010/module-10/course-020-the-scheduler-and-the-controller-manager.md
+  - type: reading
+    title: How A Request Flows
+    path: sections/section-010/module-10/course-030-how-a-request-flows.md
+  - type: reading
+    title: Schedule A Waiting Pod And Report The Control Plane — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Schedule A Waiting Pod And Report The Control Plane
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: control-plane
+    task_kind: troubleshooting
+    learning_goals:
+    - Find why a pod is never scheduled, hand it to the default scheduler, and report the etcd image
+      and the Service range from the live control plane.
+    tags:
+    - kubernetes
+    - control-plane
+    - kube-scheduler
+    - etcd
+    - kube-apiserver
+    resources:
+    - name: Cluster Architecture
+      url: https://kubernetes.io/docs/concepts/architecture/
+    - name: Kubernetes Components
+      url: https://kubernetes.io/docs/concepts/overview/components/
+    - name: Kubernetes Scheduler
+      url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  - type: reading
+    title: Schedule A Waiting Pod And Report The Control Plane — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: The Control Plane'
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Nodes, The Kubelet And The Container Runtime
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: What Runs On A Node
+    path: sections/section-010/module-20/course-010-what-runs-on-a-node.md
+  - type: reading
+    title: Node Status And Heartbeats
+    path: sections/section-010/module-20/course-020-node-status-and-heartbeats.md
+  - type: reading
+    title: Labels, Cordon And Drain
+    path: sections/section-010/module-20/course-030-labels-cordon-and-drain.md
+  - type: reading
+    title: Place A Pod And Take The Worker Out Of Service — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Place A Pod And Take The Worker Out Of Service
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 15m
+    topic: nodes
+    task_kind: build
+    learning_goals:
+    - Label a node so a waiting pod runs on it, cordon the node, and report its container runtime
+      and kubelet version.
+    tags:
+    - kubernetes
+    - nodes
+    - kubelet
+    - container-runtime
+    - cordon
+    - node-selector
+    resources:
+    - name: Nodes
+      url: https://kubernetes.io/docs/concepts/architecture/nodes/
+    - name: Assigning Pods to Nodes
+      url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+    - name: Safely Drain a Node
+      url: https://kubernetes.io/docs/tasks/administer-cluster/safely-drain-node/
+  - type: reading
+    title: Place A Pod And Take The Worker Out Of Service — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Nodes, The Kubelet And The Container Runtime'
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: reading
+    title: Create Your First Cluster With kind
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: What kind Is
+    path: sections/section-010/module-30/course-010-what-kind-is.md
+  - type: reading
+    title: Download And Verify kind
+    path: sections/section-010/module-30/course-020-download-and-verify-kind.md
+  - type: reading
+    title: Create A Multi-Node Cluster
+    path: sections/section-010/module-30/course-030-create-a-multi-node-cluster.md
+  - type: reading
+    title: Install kind And Create A Two-Node Cluster — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Install kind And Create A Two-Node Cluster
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 20m
+    topic: kind
+    task_kind: build
+    learning_goals:
+    - Install a pinned kind release after checking its SHA-256 checksum, create a two-node cluster
+      from a configuration file, and use it with kubectl.
+    tags:
+    - kubernetes
+    - kind
+    - cluster-setup
+    - checksum
+    - linux
+    resources:
+    - name: kind Quick Start
+      url: https://kind.sigs.k8s.io/docs/user/quick-start/
+    - name: kind Configuration
+      url: https://kind.sigs.k8s.io/docs/user/configuration/
+    - name: Install Tools
+      url: https://kubernetes.io/docs/tasks/tools/
+  - type: reading
+    title: Install kind And Create A Two-Node Cluster — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: 'Knowledge Check: Create Your First Cluster With kind'
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 15
+    pass_score: 70

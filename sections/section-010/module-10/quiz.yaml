@@ -1,0 +1,170 @@
+# Knowledge check for section 010, module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats165-010-01
+course_id: ATS165
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: section
+  id: section-010
+  title: Kubernetes Architecture
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats165-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name the control plane components and their jobs.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-api-server-and-etcd.md
+  prompt: Which control plane component stores the whole state of the cluster?
+  options:
+  - id: a
+    text: kube-scheduler
+    explanation: The scheduler picks nodes for pods; it stores nothing.
+  - id: b
+    text: etcd
+    explanation: Correct. etcd is the key-value database behind the API server.
+  - id: c
+    text: kube-controller-manager
+    explanation: The controller manager reads and writes state through the API server.
+  - id: d
+    text: kubelet
+    explanation: The kubelet runs on the nodes and is not part of the control plane.
+  correct_option: b
+  explanation: etcd holds the cluster state; only the API server talks to it.
+- id: ats165-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the role of the API server.
+  source_readings:
+  - sections/section-010/module-10/course-010-the-api-server-and-etcd.md
+  prompt: A controller wants to read the pods of a namespace. Whom does it ask?
+  options:
+  - id: a
+    text: etcd, directly.
+    explanation: Only the API server talks to etcd.
+  - id: b
+    text: The kubelet of each node.
+    explanation: Controllers do not read pods from kubelets.
+  - id: c
+    text: The scheduler.
+    explanation: The scheduler is a client of the API server like the controllers.
+  - id: d
+    text: The API server.
+    explanation: Correct. Every component reads and writes through the API server.
+  correct_option: d
+  explanation: 'The API server is the front door: every request goes through it.'
+- id: ats165-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what the scheduler does.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-scheduler-and-the-controller-manager.md
+  prompt: What does the scheduler write when it has chosen a node for a pod?
+  options:
+  - id: a
+    text: The node name in the pod, `spec.nodeName`.
+    explanation: Correct. The kubelet of that node then starts the pod.
+  - id: b
+    text: A new container on the node.
+    explanation: The kubelet starts containers, not the scheduler.
+  - id: c
+    text: A copy of the pod on every node.
+    explanation: A pod runs on one node.
+  - id: d
+    text: A line in etcd that it writes directly.
+    explanation: The scheduler writes through the API server.
+  correct_option: a
+  explanation: Scheduling means binding a pod to a node; the kubelet does the rest.
+- id: ats165-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how the control plane starts as static pods.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-scheduler-and-the-controller-manager.md
+  prompt: You delete the pod `kube-scheduler-<node>` with `kubectl`. What happens?
+  options:
+  - id: a
+    text: The scheduler stops until you reinstall it.
+    explanation: The pod comes back.
+  - id: b
+    text: The controller manager starts a new scheduler on a worker.
+    explanation: No controller owns static pods.
+  - id: c
+    text: The kubelet starts it again from its file in `/etc/kubernetes/manifests`.
+    explanation: Correct. The pod is a static pod.
+  - id: d
+    text: The cluster stops answering.
+    explanation: The API server keeps running.
+  correct_option: c
+  explanation: Static pods are started by the kubelet from files on disk, not by a controller.
+- id: ats165-010-01-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how leases keep one active copy of a component.
+  source_readings:
+  - sections/section-010/module-10/course-020-the-scheduler-and-the-controller-manager.md
+  prompt: A cluster has three control plane nodes and three scheduler pods. How many schedule pods at a time?
+  options:
+  - id: a
+    text: All three, each for one node.
+    explanation: Two copies would fight over the same pods.
+  - id: b
+    text: 'One: the holder of the scheduler lease.'
+    explanation: Correct. The others wait and take over when the lease runs out.
+  - id: c
+    text: None until you pick one.
+    explanation: Leader election picks one on its own.
+  - id: d
+    text: Two, so one can fail.
+    explanation: Only the lease holder works.
+  correct_option: b
+  explanation: Leader election with a Lease keeps exactly one active scheduler and controller manager.
+- id: ats165-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Follow a request from kubectl to a running container.
+  source_readings:
+  - sections/section-010/module-10/course-030-how-a-request-flows.md
+  prompt: Which order matches the path of `kubectl run`?
+  options:
+  - id: a
+    text: kubelet, scheduler, API server, etcd.
+    explanation: The request starts at the API server.
+  - id: b
+    text: scheduler, etcd, kubelet, API server.
+    explanation: The scheduler only acts on a pod that is already stored.
+  - id: c
+    text: etcd, kubelet, scheduler, API server.
+    explanation: kubectl never talks to etcd.
+  - id: d
+    text: API server and etcd, scheduler, kubelet, container runtime.
+    explanation: Correct. Store, schedule, then run.
+  correct_option: d
+  explanation: The API server stores the pod in etcd, the scheduler binds it, the kubelet runs it through the runtime.
+- id: ats165-010-01-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Diagnose a Pending pod.
+  source_readings:
+  - sections/section-010/module-10/course-030-how-a-request-flows.md
+  prompt: A pod stays `Pending` and `kubectl describe` shows no events at all. What is the likely cause?
+  options:
+  - id: a
+    text: The image does not exist.
+    explanation: A missing image shows `ErrImagePull` after scheduling.
+  - id: b
+    text: The pod names a scheduler that does not run.
+    explanation: Correct. No scheduler looks at it, so no event is written.
+  - id: c
+    text: The node is full.
+    explanation: A full node gives a `FailedScheduling` event.
+  - id: d
+    text: The namespace is missing.
+    explanation: The pod could not be created without its namespace.
+  correct_option: b
+  explanation: No event at all means no scheduler saw the pod.

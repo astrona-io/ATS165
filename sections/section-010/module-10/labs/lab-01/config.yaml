@@ -1,0 +1,50 @@
+apiVersion: astrona.io/v1
+metadata:
+  name: ats-165-lab-010-01-01
+  docs:
+    prerequisites: docs/prerequisites.md
+    examQuestion: question.md
+    caseStudy: docs/case-study.md
+    guide: solution.md
+runtime:
+  type: kind
+  kind:
+    image: kindest/node:v1.35.0@sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f
+    nodes:
+      workers: 1
+    preloadImages:
+    - docker.io/library/nginx:1.30.8-alpine
+bootstrap:
+  init:
+  - name: seed-lab
+    type: file
+    source: bootstrap/setup.sh
+teardown:
+  keepCluster: false
+testing:
+  init:
+  - name: verify-start
+    description: Verify the starting state and reject the unfinished lab
+    type: file
+    source: testing/verify-start.sh
+  - name: reference-result
+    type: file
+    source: solution/apply.sh
+  - name: wait-solved
+    description: Wait until the reference solution settles and every outcome passes
+    type: file
+    source: testing/wait-solved.sh
+validation:
+  scripts:
+  - name: pod-scheduled
+    description: The pod waiting is handled by the default scheduler and runs ready
+      on a node
+    type: file
+    source: validation/validate-pod-scheduled.sh
+    points: 1
+  - name: report-written
+    description: The ConfigMap control-plane-report holds the live etcd image and
+      the service CIDR of the API server
+    type: file
+    source: validation/validate-report-written.sh
+    points: 1
