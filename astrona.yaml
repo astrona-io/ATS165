@@ -65,7 +65,7 @@ modules:
     difficulty: beginner
     estimated_duration: 15m
     topic: control-plane
-    task_kind: troubleshoot
+    task_kind: troubleshooting
     learning_goals:
     - Find why a pod is never scheduled, hand it to the default scheduler, and report the etcd image
       and the Service range from the live control plane.

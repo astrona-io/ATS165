@@ -40,8 +40,8 @@ DOCKER_KEY_FINGERPRINT='9DC858229FC7DD38854AE2D88D81803C0EBFCD88'
 KUBECTL_VERSION='v1.35.0'
 KUBECTL_SHA256_amd64='a2e984a18a0c063279d692533031c1eff93a262afcc0afdc517375432d060989'
 KUBECTL_SHA256_arm64='58f82f9fe796c375c5c4b8439850b0f3f4d401a52434052f2df46035a8789e25'
-# The node image of kind v0.31.0. Pulled by its tag (never by digest, so the
-# image keeps its tag in `docker image ls`), then checked against the digest.
+# The node image of kind v0.31.0. Pulled by digest (the tag has since moved to
+# a newer build), then tagged so `docker image ls` shows kindest/node:v1.35.0.
 KIND_NODE_IMAGE='kindest/node:v1.35.0'
 KIND_NODE_DIGEST='sha256:452d707d4862f52530247495d180205e029056831160e22870e37e3f6c1ac31f'
 
@@ -129,7 +129,8 @@ install_kubectl() {
 
 preload_node() {
   local digests
-  retry sudo docker pull -q "$KIND_NODE_IMAGE" >/dev/null
+  retry sudo docker pull -q "${KIND_NODE_IMAGE%%:*}@$KIND_NODE_DIGEST" >/dev/null
+  sudo docker tag "${KIND_NODE_IMAGE%%:*}@$KIND_NODE_DIGEST" "$KIND_NODE_IMAGE"
   digests=$(sudo docker image inspect --format '{{join .RepoDigests " "}}' "$KIND_NODE_IMAGE")
   if [[ " $digests " != *"@$KIND_NODE_DIGEST "* ]]; then
     echo "$KIND_NODE_IMAGE has the digests $digests, not $KIND_NODE_DIGEST" >&2
