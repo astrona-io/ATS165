@@ -8,6 +8,8 @@ fi
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 # grep -q quits at the first match; with pipefail that can kill the writer (SIGPIPE).
 has() { grep "$@" >/dev/null; }
+# The worker can still be joining when the playground reports ready.
+kubectl wait --for=condition=Ready node --all --timeout=180s >/dev/null || fail 'nodes ready'
 work=$(mktemp -d); trap 'rm -rf "$work"; kubectl uncordon astro-ats-165-playground-010-02-worker >/dev/null 2>&1 || true' EXIT
 kubectl get nodes -o wide | has 'containerd://' || fail 'runtime column'
 [ "$(kubectl get node astro-ats-165-playground-010-02-worker -o jsonpath='{.status.nodeInfo.kubeletVersion}')" = v1.35.0 ] || fail 'kubelet version'
