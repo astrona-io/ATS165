@@ -114,7 +114,7 @@ modules:
     difficulty: beginner
     estimated_duration: 15m
     topic: nodes
-    task_kind: operate
+    task_kind: build
     learning_goals:
     - Label a node so a waiting pod runs on it, cordon the node, and report its container runtime
       and kubelet version.
